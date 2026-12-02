@@ -1,0 +1,12 @@
+{
+  "description": "One anchor text, written out by hand, that the registry and the web app must both produce.",
+  "registry": "0x0000000000000000000000000000000000001234",
+  "signer": "0x0000000000000000000000000000000000005678",
+  "repo": "metamask/eth-sig-util",
+  "commit": "0x9e0cdc2be912415e0cc9159b52d26db76ffe99b0",
+  "reportHash": "0xcf7272c307eb9b69d3e98b44525834d8142176bd62b56f9a10bbb26872f73b40",
+  "score": 76,
+  "nonce": "42",
+  "expiresAt": "1796000000",
+  "text": "cupel-v2|anchor|9800|0x0000000000000000000000000000000000001234|0x0000000000000000000000000000000000005678|metamask/eth-sig-util|0x9e0cdc2be912415e0cc9159b52d26db76ffe99b0|0xcf7272c307eb9b69d3e98b44525834d8142176bd62b56f9a10bbb26872f73b40|76|42|1796000000"
+}
