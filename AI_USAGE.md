@@ -26,7 +26,7 @@
 
 ## How the interface was made (2 December 2026)
 
-The project owner chose a reference design as a mood board for the look: its type, palette, outlines and hard shadows, card shapes and buttons. An AI coding session (Claude Code) then built the interface from the project's own UI research (content, structure, screens, wording and the two key visuals: the proof chain on the verify page and the score bar with its arithmetic) in that style, writing its own components. Nothing from the reference design's layout, text or images was copied. The session ran the tests and builds, computed every colour pair's contrast, and checked each page in a headless browser at desktop and phone widths. Scanning, hashing, anchoring, signing and verification logic, the contract and the refusal messages were left as they were.
+The project owner chose a free Figma Community design, “Positivus — Digital Marketing Agency”, as a mood board for the look: its type, palette, outlines and hard shadows, card shapes and buttons. An AI coding session (Claude Code) then built the interface from the project's own UI research (content, structure, screens, wording and the two key visuals: the proof chain on the verify page and the score bar with its arithmetic) in that style, writing its own components. Nothing from the reference design's layout, text or images was copied. The session ran the tests and builds, computed every colour pair's contrast, and checked each page in a headless browser at desktop and phone widths. Scanning, hashing, anchoring, signing and verification logic, the contract and the refusal messages were left as they were.
 
 ## What people did
 

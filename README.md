@@ -118,6 +118,7 @@ pnpm test
 
 ## Design and credits
 
+- **Original design:** the look is adapted from “Positivus — Digital Marketing Agency”, a free design from the Figma Community.
 - **Fonts:** Space Grotesk (SIL Open Font License 1.1, The Space Grotesk Project Authors) and JetBrains Mono (SIL Open Font License 1.1, The JetBrains Mono Project Authors), self-hosted through the Fontsource packages `@fontsource-variable/space-grotesk` `5.3.0` and `@fontsource-variable/jetbrains-mono` `5.3.0`
 - **Icons:** Lucide, `lucide-react` `1.86.0` (ISC, Lucide Icons and Contributors)
 - **Styling:** Tailwind CSS `4.3.5` with its official Vite plugin `@tailwindcss/vite` `4.3.5` (MIT, Tailwind Labs)
