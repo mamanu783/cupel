@@ -1,0 +1,19 @@
+{
+  "name": "fixture-near-miss",
+  "version": "1.0.0",
+  "dependencies": {
+    "ethers-helper": "1.0.0",
+    "viem-mock": "1.0.0",
+    "@noble/curves-docs": "1.0.0",
+    "elliptic-ui": "1.0.0",
+    "tweetnacl-util": "1.0.0",
+    "node-forge-types": "1.0.0",
+    "jsonwebtoken-mock": "1.0.0",
+    "@openzeppelin/contracts-docs": "1.0.0",
+    "snarkjs-cli": "1.0.0",
+    "@noble/hashes-demo": "1.0.0",
+    "@noble/post-quantum-bench": "1.0.0",
+    "@qorechain/qoresign-demo": "1.0.0",
+    "@qorechain/qoreseal-demo": "1.0.0"
+  }
+}

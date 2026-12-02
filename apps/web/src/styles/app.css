@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Every colour pair used on a page meets WCAG 2.2 AA; the computed ratios are listed in
+ * the README's design notes. Status colours carry meaning only together with an icon and a word.
+ */
+@theme {
+  --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #191a23;
+  --color-ink-2: #292a32;
+  --color-lime: #b9ff66;
+  --color-paper: #ffffff;
+  --color-mist: #f3f3f3;
+  --color-line: #d9d9d9;
+  --color-muted: #4b4c57;
+  --color-muted-on-dark: #c9cad1;
+
+  /* Status: success, pending, warning, danger. */
+  --color-ok: #b9ff66;
+  --color-pending: #f3f3f3;
+  --color-warn: #ffb938;
+  --color-danger: #ff6b5b;
+  --color-ok-text: #2d6a00;
+  --color-danger-text: #b3261e;
+
+  /* Severity of a finding. */
+  --color-sev-critical: #ff6b5b;
+  --color-sev-high: #ff9f45;
+  --color-sev-low: #ffe15c;
+  --color-sev-info: #f3f3f3;
+
+  /* Score bands, darker for worse. */
+  --color-band-poor: #a3a4ad;
+  --color-band-mid: #cdced4;
+  --color-band-good: #ededf0;
+
+  --radius-tag: 7px;
+  --radius-control: 14px;
+  --radius-card: 28px;
+  --radius-panel: 45px;
+
+  --shadow-hard: 0 5px 0 0 #191a23;
+  --shadow-hard-sm: 0 3px 0 0 #191a23;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings: "ss01" off;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-lime);
+  }
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-ink bg-paper shadow-hard;
+  }
+  .btn-primary,
+  .btn-secondary {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-control border border-ink px-6 py-3 text-base font-medium leading-none transition-colors duration-150 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply bg-ink text-paper hover:bg-lime hover:text-ink disabled:border-muted disabled:bg-mist disabled:text-muted;
+  }
+  .btn-secondary {
+    @apply bg-paper text-ink hover:bg-ink hover:text-paper disabled:border-muted disabled:bg-mist disabled:text-muted;
+  }
+  .btn-small {
+    @apply min-h-10 px-4 py-2 text-sm;
+  }
+  .link {
+    @apply underline decoration-1 underline-offset-4 hover:bg-lime hover:decoration-2;
+  }
+  .highlight {
+    @apply inline-block rounded-tag bg-lime px-2 py-0.5 text-ink;
+  }
+  .eyebrow {
+    @apply text-sm font-medium tracking-[0.08em] uppercase;
+  }
+  .field {
+    @apply min-h-12 w-full min-w-0 rounded-control border border-ink bg-paper px-5 py-3 text-base text-ink placeholder:text-muted;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise-in {
+    animation: rise-in 200ms var(--ease-out-soft) both;
+  }
+  .step-in {
+    animation: rise-in 160ms var(--ease-out-soft) both;
+  }
+  .grow-x {
+    transform-origin: left center;
+    animation: grow-x 400ms var(--ease-out-soft) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

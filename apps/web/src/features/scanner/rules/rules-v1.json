@@ -1,0 +1,818 @@
+[
+  {
+    "id": "dep-ethers",
+    "languages": ["json"],
+    "kind": "dependency",
+    "match": "ethers",
+    "algorithm": "ECDSA (secp256k1)",
+    "use": "Classical Ethereum wallet and transaction signing library",
+    "severity": "High",
+    "fix": "Migrate signing flows to ML-DSA through QoreX and verify approvals with pqcVerify on chain.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/ethers-io/ethers.js.git",
+      "commit": "b48bfe34b11e059c4418718f9cad4e6cbe4c0680",
+      "file": "package.json",
+      "lines": "106"
+    }
+  },
+  {
+    "id": "dep-viem",
+    "languages": ["json"],
+    "kind": "dependency",
+    "match": "viem",
+    "algorithm": "ECDSA (secp256k1)",
+    "use": "Classical Ethereum signing and signature verification library",
+    "severity": "High",
+    "fix": "Pair EVM interactions with ML-DSA message approvals through QoreX and verify with pqcVerify.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/wevm/viem.git",
+      "commit": "27bbb24ec12b1415a9d51f0e26a292f31c20fd8a",
+      "file": "src/package.json",
+      "lines": "2"
+    }
+  },
+  {
+    "id": "dep-noble-curves",
+    "languages": ["json"],
+    "kind": "dependency",
+    "match": "@noble/curves",
+    "algorithm": "Elliptic-curve cryptography",
+    "use": "Classical elliptic-curve signatures, key exchange, and pairings",
+    "severity": "High",
+    "fix": "Replace classical elliptic-curve operations with ML-DSA for signatures and ML-KEM for key establishment.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/paulmillr/noble-curves.git",
+      "commit": "656c4364dffa44c64aa0c49914b8000b278b67a9",
+      "file": "package.json",
+      "lines": "2"
+    }
+  },
+  {
+    "id": "dep-elliptic",
+    "languages": ["json"],
+    "kind": "dependency",
+    "match": "elliptic",
+    "algorithm": "ECDSA / ECDH",
+    "use": "Classical elliptic-curve signatures and Diffie-Hellman key agreement",
+    "severity": "High",
+    "fix": "Replace elliptic with ML-DSA through QoreX for signatures and ML-KEM through QoreSeal for key exchange.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/indutny/elliptic.git",
+      "commit": "9b77436a59cc35eccf4ffb848259c8762a492ee7",
+      "file": "package.json",
+      "lines": "2"
+    }
+  },
+  {
+    "id": "dep-tweetnacl",
+    "languages": ["json"],
+    "kind": "dependency",
+    "match": "tweetnacl",
+    "algorithm": "X25519 / Ed25519",
+    "use": "Classical Curve25519 key agreement (nacl.box) and Ed25519 signatures",
+    "severity": "Critical",
+    "fix": "Replace Curve25519 key establishment with ML-KEM through QoreSeal and Ed25519 with ML-DSA through QoreX.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/dchest/tweetnacl-js.git",
+      "commit": "5bf1ff5fa15e89ae249401b0d5aa54c5c5955041",
+      "file": "package.json",
+      "lines": "2"
+    }
+  },
+  {
+    "id": "dep-node-forge",
+    "languages": ["json"],
+    "kind": "dependency",
+    "match": "node-forge",
+    "algorithm": "RSA",
+    "use": "Classical RSA encryption, PKI, and signature library",
+    "severity": "Critical",
+    "fix": "Replace RSA key establishment with ML-KEM through QoreSeal and RSA signatures with ML-DSA through QoreX.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/digitalbazaar/forge.git",
+      "commit": "7437e75874da8b4cffaf19ab0345696b7b2b1f31",
+      "file": "package.json",
+      "lines": "2"
+    }
+  },
+  {
+    "id": "dep-jsonwebtoken",
+    "languages": ["json"],
+    "kind": "dependency",
+    "match": "jsonwebtoken",
+    "algorithm": "RSA / ECDSA (JWT)",
+    "use": "JSON Web Token signing supporting RSA and ECDSA algorithms",
+    "severity": "High",
+    "fix": "Replace classical asymmetric JWT signing with ML-DSA approvals through QoreX or QoreSign.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/auth0/node-jsonwebtoken.git",
+      "commit": "ed59e76ea37a80f54b833668c02a5271984dcba3",
+      "file": "package.json",
+      "lines": "2"
+    }
+  },
+  {
+    "id": "dep-openzeppelin-contracts",
+    "languages": ["json"],
+    "kind": "dependency",
+    "match": "@openzeppelin/contracts",
+    "algorithm": "ECDSA / RSA / P-256 (Solidity)",
+    "use": "Smart-contract library containing classical ECDSA, P-256, and RSA verifiers",
+    "severity": "High",
+    "fix": "Use QoreChain's pqcVerify precompile for post-quantum on-chain signature verification.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts.git",
+      "commit": "5fd1781b1454fd1ef8e722282f86f9293cacf256",
+      "file": "contracts/package.json",
+      "lines": "2"
+    }
+  },
+  {
+    "id": "dep-snarkjs",
+    "languages": ["json"],
+    "kind": "dependency",
+    "match": "snarkjs",
+    "algorithm": "Pairing-based zk-SNARK (Groth16/PLONK)",
+    "use": "Elliptic-curve pairing proof generation and verification",
+    "severity": "High",
+    "fix": "Plan migration from pairing-based SNARKs to hash-based or lattice-based post-quantum proof systems.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/iden3/snarkjs.git",
+      "commit": "9a8f1c0083d18b9b5e18f526cfd729e7259423be",
+      "file": "package.json",
+      "lines": "2"
+    }
+  },
+  {
+    "id": "dep-noble-hashes",
+    "languages": ["json"],
+    "kind": "dependency",
+    "match": "@noble/hashes",
+    "algorithm": "SHA-256 / SHA-3",
+    "use": "Cryptographic hash function library",
+    "severity": "Low",
+    "fix": "Prefer SHA-384, SHA-512, or SHA3-384 where higher post-quantum collision margins are needed.",
+    "quantumLevel": 2,
+    "source": {
+      "repo": "https://github.com/paulmillr/noble-hashes.git",
+      "commit": "663c2aeeffc308ac0cded59bd32f7c212adacfc2",
+      "file": "package.json",
+      "lines": "2"
+    }
+  },
+  {
+    "id": "dep-noble-post-quantum",
+    "languages": ["json"],
+    "kind": "dependency",
+    "match": "@noble/post-quantum",
+    "algorithm": "ML-KEM / ML-DSA / SLH-DSA",
+    "use": "NIST-standardised post-quantum cryptography library",
+    "severity": "Info",
+    "fix": "No migration needed; keep parameter sets aligned with NIST IR 8547 (for example ML-KEM-768+ and ML-DSA-65+).",
+    "quantumLevel": null,
+    "source": {
+      "repo": "https://github.com/paulmillr/noble-post-quantum.git",
+      "commit": "a23736036d4d5b34dd3a9e0ee312fd43d00154ac",
+      "file": "package.json",
+      "lines": "2"
+    }
+  },
+  {
+    "id": "dep-qorechain-qoresign",
+    "languages": ["json"],
+    "kind": "dependency",
+    "match": "@qorechain/qoresign",
+    "algorithm": "ML-DSA-87",
+    "use": "QoreChain post-quantum message signing library",
+    "severity": "Info",
+    "fix": "No migration needed; verify ML-DSA-87 signatures on chain with pqcVerify.",
+    "quantumLevel": 5,
+    "source": {
+      "repo": "https://github.com/qorechain/qoresign.git",
+      "commit": "d146c7167a9afa5e94ee4a734bb44f842a2b4a0b",
+      "file": "packages/ts/package.json",
+      "lines": "2"
+    }
+  },
+  {
+    "id": "dep-qorechain-qoreseal",
+    "languages": ["json"],
+    "kind": "dependency",
+    "match": "@qorechain/qoreseal",
+    "algorithm": "ML-KEM",
+    "use": "QoreChain post-quantum key-establishment and encryption library",
+    "severity": "Info",
+    "fix": "No migration needed; ML-KEM protects confidentiality against harvest-now-decrypt-later attacks.",
+    "quantumLevel": null,
+    "source": {
+      "repo": "https://github.com/qorechain/qoreseal.git",
+      "commit": "bbd4dbbe8b987639be4f0b12084000e7da2272f4",
+      "file": "packages/ts/package.json",
+      "lines": "2"
+    }
+  },
+  {
+    "id": "js-ethers-ecdh",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\.computeSharedSecret\\s*\\(",
+    "algorithm": "ECDH (secp256k1)",
+    "use": "secp256k1 key agreement via ethers SigningKey.computeSharedSecret",
+    "severity": "Critical",
+    "fix": "Replace secp256k1 ECDH with ML-KEM key establishment through QoreSeal.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/ethers-io/ethers.js.git",
+      "commit": "b48bfe34b11e059c4418718f9cad4e6cbe4c0680",
+      "file": "src.ts/crypto/signing-key.ts",
+      "lines": "97"
+    }
+  },
+  {
+    "id": "js-noble-x25519",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\bx25519\\.(getSharedSecret|keygen|getPublicKey)\\s*\\(",
+    "algorithm": "X25519",
+    "use": "Curve25519 key agreement via @noble/curves x25519",
+    "severity": "Critical",
+    "fix": "Replace X25519 key establishment with ML-KEM through QoreSeal to prevent harvest-now-decrypt-later attacks.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/paulmillr/noble-curves.git",
+      "commit": "656c4364dffa44c64aa0c49914b8000b278b67a9",
+      "file": "src/ed25519.ts",
+      "lines": "266"
+    }
+  },
+  {
+    "id": "js-noble-secp256k1-ecdh",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\bsecp256k1\\.getSharedSecret\\s*\\(",
+    "algorithm": "ECDH (secp256k1)",
+    "use": "secp256k1 key agreement via @noble/curves",
+    "severity": "Critical",
+    "fix": "Replace secp256k1 ECDH with ML-KEM through QoreSeal.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/paulmillr/noble-curves.git",
+      "commit": "656c4364dffa44c64aa0c49914b8000b278b67a9",
+      "file": "src/abstract/weierstrass.ts",
+      "lines": "1211"
+    }
+  },
+  {
+    "id": "js-tweetnacl-box",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\bnacl\\.box(?:\\.(?:open|before|keyPair))?\\s*\\(",
+    "algorithm": "X25519 (NaCl box)",
+    "use": "Curve25519 authenticated public-key encryption via tweetnacl",
+    "severity": "Critical",
+    "fix": "Replace nacl.box key establishment with ML-KEM through QoreSeal.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/dchest/tweetnacl-js.git",
+      "commit": "5bf1ff5fa15e89ae249401b0d5aa54c5c5955041",
+      "file": "nacl-fast.js",
+      "lines": "2224"
+    }
+  },
+  {
+    "id": "js-forge-rsa",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\bpki\\.rsa\\.generateKeyPair\\s*\\(",
+    "algorithm": "RSA",
+    "use": "RSA key-pair generation via node-forge",
+    "severity": "Critical",
+    "fix": "Replace RSA key generation with ML-KEM through QoreSeal for encryption and ML-DSA through QoreX for signatures.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/digitalbazaar/forge.git",
+      "commit": "7437e75874da8b4cffaf19ab0345696b7b2b1f31",
+      "file": "lib/rsa.js",
+      "lines": "910"
+    }
+  },
+  {
+    "id": "js-node-ecdh",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\b(?:createECDH|diffieHellman)\\s*\\(",
+    "algorithm": "ECDH",
+    "use": "Elliptic-curve Diffie-Hellman key agreement via Node crypto",
+    "severity": "Critical",
+    "fix": "Replace Node crypto ECDH with ML-KEM through QoreSeal.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://nodejs.org/api/crypto.html",
+      "commit": "sha256:8920c9c6a28fe1389c4a29e96fdd7dad9a6f30e7078346f0ac8675185d5d8247",
+      "file": "snapshots/node-crypto-2026-11-29/node-crypto.txt",
+      "lines": "2771,3106"
+    }
+  },
+  {
+    "id": "js-node-dh",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\bcreateDiffieHellman(?:Group)?\\s*\\(",
+    "algorithm": "Diffie-Hellman",
+    "use": "Finite-field Diffie-Hellman key exchange via Node crypto",
+    "severity": "Critical",
+    "fix": "Replace Diffie-Hellman key exchange with ML-KEM through QoreSeal.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://nodejs.org/api/crypto.html",
+      "commit": "sha256:8920c9c6a28fe1389c4a29e96fdd7dad9a6f30e7078346f0ac8675185d5d8247",
+      "file": "snapshots/node-crypto-2026-11-29/node-crypto.txt",
+      "lines": "2745,2758"
+    }
+  },
+  {
+    "id": "js-node-rsa-encrypt",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\b(?:publicEncrypt|privateDecrypt)\\s*\\(",
+    "algorithm": "RSA encryption",
+    "use": "RSA public-key encryption via Node crypto",
+    "severity": "Critical",
+    "fix": "Replace RSA encryption with ML-KEM hybrid encryption through QoreSeal.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://nodejs.org/api/crypto.html",
+      "commit": "sha256:8920c9c6a28fe1389c4a29e96fdd7dad9a6f30e7078346f0ac8675185d5d8247",
+      "file": "snapshots/node-crypto-2026-11-29/node-crypto.txt",
+      "lines": "3853"
+    }
+  },
+  {
+    "id": "js-webcrypto-rsa-oaep",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "name\\s*:\\s*['\"]RSA-OAEP['\"]",
+    "algorithm": "RSA-OAEP",
+    "use": "RSA-OAEP key encryption via WebCrypto SubtleCrypto",
+    "severity": "Critical",
+    "fix": "Replace WebCrypto RSA-OAEP with ML-KEM through QoreSeal.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto",
+      "commit": "sha256:a02137f2f4dc1bf37262c6a1d730fcdc5ace81147532e9e47f990a18d124b39b",
+      "file": "snapshots/mdn-subtlecrypto-2026-11-29/mdn-subtlecrypto.txt",
+      "lines": "244"
+    }
+  },
+  {
+    "id": "js-webcrypto-ecdh",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "name\\s*:\\s*['\"]ECDH['\"]",
+    "algorithm": "ECDH",
+    "use": "ECDH key agreement via WebCrypto SubtleCrypto",
+    "severity": "Critical",
+    "fix": "Replace WebCrypto ECDH with ML-KEM through QoreSeal.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto",
+      "commit": "sha256:a02137f2f4dc1bf37262c6a1d730fcdc5ace81147532e9e47f990a18d124b39b",
+      "file": "snapshots/mdn-subtlecrypto-2026-11-29/mdn-subtlecrypto.txt",
+      "lines": "276"
+    }
+  },
+  {
+    "id": "js-ethers-signing-key",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\b(?:new\\s+SigningKey|SigningKey\\.recoverPublicKey)\\s*\\(",
+    "algorithm": "ECDSA (secp256k1)",
+    "use": "secp256k1 signing or public-key recovery via ethers SigningKey",
+    "severity": "High",
+    "fix": "Use ML-DSA signatures through QoreX and verify approvals on chain with pqcVerify.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/ethers-io/ethers.js.git",
+      "commit": "b48bfe34b11e059c4418718f9cad4e6cbe4c0680",
+      "file": "src.ts/crypto/signing-key.ts",
+      "lines": "25,166"
+    }
+  },
+  {
+    "id": "js-viem-recover",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\brecoverMessageAddress\\s*\\(",
+    "algorithm": "ECDSA (secp256k1)",
+    "use": "secp256k1 signature recovery via viem",
+    "severity": "High",
+    "fix": "Require ML-DSA message signatures via QoreX and verify with pqcVerify on chain.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/wevm/viem.git",
+      "commit": "27bbb24ec12b1415a9d51f0e26a292f31c20fd8a",
+      "file": "src/utils/signature/recoverMessageAddress.ts",
+      "lines": "27"
+    }
+  },
+  {
+    "id": "js-noble-secp256k1-sign",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\bsecp256k1\\.(?:sign|verify)\\s*\\(",
+    "algorithm": "ECDSA (secp256k1)",
+    "use": "secp256k1 ECDSA signing or verification via @noble/curves",
+    "severity": "High",
+    "fix": "Migrate to ML-DSA through QoreX or @noble/post-quantum ml_dsa87.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/paulmillr/noble-curves.git",
+      "commit": "656c4364dffa44c64aa0c49914b8000b278b67a9",
+      "file": "src/secp256k1.ts",
+      "lines": "122"
+    }
+  },
+  {
+    "id": "js-noble-ed25519-sign",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\bed25519\\.(?:sign|verify)\\s*\\(",
+    "algorithm": "Ed25519",
+    "use": "Ed25519 signing or verification via @noble/curves",
+    "severity": "High",
+    "fix": "Migrate Ed25519 signatures to ML-DSA through QoreX or @noble/post-quantum.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/paulmillr/noble-curves.git",
+      "commit": "656c4364dffa44c64aa0c49914b8000b278b67a9",
+      "file": "src/ed25519.ts",
+      "lines": "192"
+    }
+  },
+  {
+    "id": "js-noble-bls12-381",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\bbls12_381\\b",
+    "algorithm": "BLS12-381",
+    "use": "BLS12-381 pairing-based signatures via @noble/curves",
+    "severity": "High",
+    "fix": "Plan migration from BLS12-381 signatures to ML-DSA through QoreX.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/paulmillr/noble-curves.git",
+      "commit": "656c4364dffa44c64aa0c49914b8000b278b67a9",
+      "file": "src/bls12-381.ts",
+      "lines": "658"
+    }
+  },
+  {
+    "id": "js-elliptic-ec",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\bnew\\s+(?:elliptic\\.)?(?:ec|eddsa)\\s*\\(\\s*['\"](?:secp256k1|p256|p384|p521|ed25519|curve25519)['\"]\\s*\\)",
+    "algorithm": "ECDSA / EdDSA",
+    "use": "Elliptic-curve instance creation via elliptic",
+    "severity": "High",
+    "fix": "Replace elliptic curve signing with ML-DSA through QoreX and key exchange with ML-KEM through QoreSeal.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/indutny/elliptic.git",
+      "commit": "9b77436a59cc35eccf4ffb848259c8762a492ee7",
+      "file": "lib/elliptic.js",
+      "lines": "12-13"
+    }
+  },
+  {
+    "id": "js-tweetnacl-sign",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\bnacl\\.sign(?:\\.(?:detached|open|keyPair))?\\s*\\(",
+    "algorithm": "Ed25519",
+    "use": "Ed25519 signatures via tweetnacl",
+    "severity": "High",
+    "fix": "Replace Ed25519 signing with ML-DSA through QoreX.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/dchest/tweetnacl-js.git",
+      "commit": "5bf1ff5fa15e89ae249401b0d5aa54c5c5955041",
+      "file": "nacl-fast.js",
+      "lines": "2268"
+    }
+  },
+  {
+    "id": "js-forge-ed25519",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\bpki\\.ed25519\\.(?:sign|verify|generateKeyPair)\\s*\\(",
+    "algorithm": "Ed25519",
+    "use": "Ed25519 signatures via node-forge",
+    "severity": "High",
+    "fix": "Replace node-forge Ed25519 signatures with ML-DSA through QoreX.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/digitalbazaar/forge.git",
+      "commit": "7437e75874da8b4cffaf19ab0345696b7b2b1f31",
+      "file": "lib/ed25519.js",
+      "lines": "32,157"
+    }
+  },
+  {
+    "id": "js-jwt-asymmetric",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "algorithms?\\s*:\\s*(?:\\[\\s*)?['\"](?:RS|ES|PS)(?:256|384|512)['\"]",
+    "algorithm": "RSA / ECDSA (JWT)",
+    "use": "Asymmetric JWT signing or verification algorithm via jsonwebtoken",
+    "severity": "High",
+    "fix": "Replace RS/ES/PS JWT signatures with ML-DSA approvals through QoreX or QoreSign.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/auth0/node-jsonwebtoken.git",
+      "commit": "ed59e76ea37a80f54b833668c02a5271984dcba3",
+      "file": "sign.js",
+      "lines": "14,16"
+    }
+  },
+  {
+    "id": "js-snarkjs-groth16",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\bgroth16\\.(?:fullProve|prove|verify)\\s*\\(",
+    "algorithm": "Groth16 (BN254/BLS12-381 pairing)",
+    "use": "Pairing-based zk-SNARK proof generation or verification via snarkjs",
+    "severity": "High",
+    "fix": "Plan migration from pairing-based Groth16 proofs to post-quantum proof systems.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/iden3/snarkjs.git",
+      "commit": "9a8f1c0083d18b9b5e18f526cfd729e7259423be",
+      "file": "src/groth16.js",
+      "lines": "20-22"
+    }
+  },
+  {
+    "id": "js-node-create-sign",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\bcreateSign\\s*\\(\\s*['\"][^'\"]+['\"]\\s*\\)",
+    "algorithm": "Classical signature (RSA/ECDSA)",
+    "use": "Classical asymmetric signing via Node crypto.createSign",
+    "severity": "High",
+    "fix": "Migrate classical Node crypto signing to ML-DSA through QoreX or @noble/post-quantum.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://nodejs.org/api/crypto.html",
+      "commit": "sha256:8920c9c6a28fe1389c4a29e96fdd7dad9a6f30e7078346f0ac8675185d5d8247",
+      "file": "snapshots/node-crypto-2026-11-29/node-crypto.txt",
+      "lines": "3060"
+    }
+  },
+  {
+    "id": "js-webcrypto-signature",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "name\\s*:\\s*['\"](?:ECDSA|RSASSA-PKCS1-v1_5|RSA-PSS|Ed25519)['\"]",
+    "algorithm": "ECDSA / RSA / Ed25519 (WebCrypto)",
+    "use": "Classical asymmetric signature via WebCrypto SubtleCrypto",
+    "severity": "High",
+    "fix": "Replace classical WebCrypto signatures with ML-DSA through QoreX.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto",
+      "commit": "sha256:a02137f2f4dc1bf37262c6a1d730fcdc5ace81147532e9e47f990a18d124b39b",
+      "file": "snapshots/mdn-subtlecrypto-2026-11-29/mdn-subtlecrypto.txt",
+      "lines": "224,228,232,236"
+    }
+  },
+  {
+    "id": "sol-ecrecover",
+    "languages": ["solidity"],
+    "kind": "pattern",
+    "match": "\\becrecover\\s*\\(",
+    "algorithm": "ECDSA (secp256k1)",
+    "use": "Solidity built-in secp256k1 signature recovery",
+    "severity": "High",
+    "fix": "Replace or guard ecrecover with QoreChain's pqcVerify precompile (0x0000000000000000000000000000000000000a01).",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://docs.soliditylang.org/en/v0.8.28/units-and-global-variables.html",
+      "commit": "sha256:66cd68488d72e4534123838ac26daf988529db1cd576232b53c4b864f5871f53",
+      "file": "snapshots/solidity-0.8.28-globals-2026-11-29/solidity-globals.txt",
+      "lines": "200"
+    }
+  },
+  {
+    "id": "sol-oz-ecdsa",
+    "languages": ["solidity"],
+    "kind": "pattern",
+    "match": "\\b(?:ECDSA\\.(?:recover|tryRecover)|SignatureChecker\\.isValidSignatureNow)\\s*\\(",
+    "algorithm": "ECDSA (secp256k1)",
+    "use": "OpenZeppelin ECDSA signature verification",
+    "severity": "High",
+    "fix": "Verify ML-DSA-87 signatures on chain with QoreChain's pqcVerify and pqcKeyStatus precompiles.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts.git",
+      "commit": "5fd1781b1454fd1ef8e722282f86f9293cacf256",
+      "file": "contracts/utils/cryptography/ECDSA.sol",
+      "lines": "61,124"
+    }
+  },
+  {
+    "id": "sol-oz-p256",
+    "languages": ["solidity"],
+    "kind": "pattern",
+    "match": "\\bP256\\.verify(?:Solidity)?\\s*\\(",
+    "algorithm": "ECDSA (P-256)",
+    "use": "OpenZeppelin secp256r1 (P-256) signature verification",
+    "severity": "High",
+    "fix": "Migrate P-256 verification to QoreChain's pqcVerify precompile with ML-DSA-87.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts.git",
+      "commit": "5fd1781b1454fd1ef8e722282f86f9293cacf256",
+      "file": "contracts/utils/cryptography/P256.sol",
+      "lines": "61"
+    }
+  },
+  {
+    "id": "sol-oz-rsa",
+    "languages": ["solidity"],
+    "kind": "pattern",
+    "match": "\\bRSA\\.pkcs1Sha256\\s*\\(",
+    "algorithm": "RSA (PKCS#1 v1.5)",
+    "use": "OpenZeppelin on-chain RSA signature verification",
+    "severity": "High",
+    "fix": "Migrate on-chain RSA checks to QoreChain's pqcVerify precompile with ML-DSA-87.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts.git",
+      "commit": "5fd1781b1454fd1ef8e722282f86f9293cacf256",
+      "file": "contracts/utils/cryptography/RSA.sol",
+      "lines": "22,52"
+    }
+  },
+  {
+    "id": "sol-eip197-pairing",
+    "languages": ["solidity"],
+    "kind": "pattern",
+    "match": "\\bstaticcall\\s*\\([^,]{1,200},\\s*(?:0x0*8|8)\\s*,",
+    "algorithm": "alt_bn128 pairing (EIP-197)",
+    "use": "Direct call to EVM precompile 0x08 for elliptic-curve pairing checks",
+    "severity": "High",
+    "fix": "Plan migration from alt_bn128 pairing verifiers to post-quantum proof verification.",
+    "quantumLevel": 0,
+    "source": {
+      "repo": "https://eips.ethereum.org/EIPS/eip-197",
+      "commit": "sha256:bcbcb6d31b6e9a3900f0d1884175a6b503f4ea7847f8483eb794ea4d44b58ce4",
+      "file": "snapshots/eip-197-2026-11-29/eip-197.txt",
+      "lines": "37-38"
+    }
+  },
+  {
+    "id": "js-node-aes-128",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\bcreate(?:Cipher|Decipher)iv\\s*\\(\\s*['\"]aes-128-[a-z0-9-]+['\"]",
+    "algorithm": "AES-128",
+    "use": "Symmetric AES-128 encryption via Node crypto (NIST PQ category 1)",
+    "severity": "Low",
+    "fix": "AES-128 remains accepted by NIST; consider upgrading to AES-256 (category 5) for long-lived data.",
+    "quantumLevel": 1,
+    "source": {
+      "repo": "https://nodejs.org/api/crypto.html",
+      "commit": "sha256:8920c9c6a28fe1389c4a29e96fdd7dad9a6f30e7078346f0ac8675185d5d8247",
+      "file": "snapshots/node-crypto-2026-11-29/node-crypto.txt",
+      "lines": "2650"
+    }
+  },
+  {
+    "id": "js-node-sha256",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\bcreateHash\\s*\\(\\s*['\"]sha256['\"]\\s*\\)",
+    "algorithm": "SHA-256",
+    "use": "SHA-256 hashing via Node crypto (NIST PQ category 2)",
+    "severity": "Low",
+    "fix": "SHA-256 remains accepted by NIST; consider SHA3-384 or SHA-384 where category 4+ collision strength is required.",
+    "quantumLevel": 2,
+    "source": {
+      "repo": "https://nodejs.org/api/crypto.html",
+      "commit": "sha256:8920c9c6a28fe1389c4a29e96fdd7dad9a6f30e7078346f0ac8675185d5d8247",
+      "file": "snapshots/node-crypto-2026-11-29/node-crypto.txt",
+      "lines": "2780"
+    }
+  },
+  {
+    "id": "sol-sha256",
+    "languages": ["solidity"],
+    "kind": "pattern",
+    "match": "\\bsha256\\s*\\(",
+    "algorithm": "SHA-256",
+    "use": "Solidity built-in SHA-256 hash (NIST PQ category 2)",
+    "severity": "Low",
+    "fix": "SHA-256 remains accepted by NIST; no urgent change required.",
+    "quantumLevel": 2,
+    "source": {
+      "repo": "https://docs.soliditylang.org/en/v0.8.28/units-and-global-variables.html",
+      "commit": "sha256:66cd68488d72e4534123838ac26daf988529db1cd576232b53c4b864f5871f53",
+      "file": "snapshots/solidity-0.8.28-globals-2026-11-29/solidity-globals.txt",
+      "lines": "196"
+    }
+  },
+  {
+    "id": "js-node-aes-256",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\bcreate(?:Cipher|Decipher)iv\\s*\\(\\s*['\"]aes-256-[a-z0-9-]+['\"]",
+    "algorithm": "AES-256",
+    "use": "Symmetric AES-256 encryption via Node crypto (NIST PQ category 5)",
+    "severity": "Info",
+    "fix": "No migration needed; AES-256 meets NIST post-quantum security category 5.",
+    "quantumLevel": 5,
+    "source": {
+      "repo": "https://nodejs.org/api/crypto.html",
+      "commit": "sha256:8920c9c6a28fe1389c4a29e96fdd7dad9a6f30e7078346f0ac8675185d5d8247",
+      "file": "snapshots/node-crypto-2026-11-29/node-crypto.txt",
+      "lines": "2650"
+    }
+  },
+  {
+    "id": "js-noble-sha3-384",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\bsha3_384\\s*\\(",
+    "algorithm": "SHA3-384",
+    "use": "SHA3-384 hashing via @noble/hashes (NIST PQ category 4)",
+    "severity": "Info",
+    "fix": "No migration needed; SHA3-384 meets NIST post-quantum security category 4.",
+    "quantumLevel": 4,
+    "source": {
+      "repo": "https://github.com/paulmillr/noble-hashes.git",
+      "commit": "663c2aeeffc308ac0cded59bd32f7c212adacfc2",
+      "file": "src/sha3.ts",
+      "lines": "384"
+    }
+  },
+  {
+    "id": "js-noble-mlkem",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\bml_kem(?:512|768|1024)\\.(?:keygen|encapsulate|decapsulate)\\s*\\(",
+    "algorithm": "ML-KEM",
+    "use": "Post-quantum key encapsulation via @noble/post-quantum",
+    "severity": "Info",
+    "fix": "No migration needed; ML-KEM is NIST's approved post-quantum key-establishment standard (FIPS 203).",
+    "quantumLevel": null,
+    "source": {
+      "repo": "https://github.com/paulmillr/noble-post-quantum.git",
+      "commit": "a23736036d4d5b34dd3a9e0ee312fd43d00154ac",
+      "file": "src/ml-kem.ts",
+      "lines": "635,640,645"
+    }
+  },
+  {
+    "id": "js-noble-mldsa",
+    "languages": ["js"],
+    "kind": "pattern",
+    "match": "\\bml_dsa(?:44|65|87)\\.(?:keygen|sign|verify)\\s*\\(",
+    "algorithm": "ML-DSA",
+    "use": "Post-quantum signatures via @noble/post-quantum",
+    "severity": "Info",
+    "fix": "No migration needed; ML-DSA is NIST's approved post-quantum signature standard (FIPS 204).",
+    "quantumLevel": null,
+    "source": {
+      "repo": "https://github.com/paulmillr/noble-post-quantum.git",
+      "commit": "a23736036d4d5b34dd3a9e0ee312fd43d00154ac",
+      "file": "src/ml-dsa.ts",
+      "lines": "848,860,872"
+    }
+  },
+  {
+    "id": "sol-qore-pqc-verify",
+    "languages": ["solidity"],
+    "kind": "pattern",
+    "match": "\\bpqcVerify\\s*\\(",
+    "algorithm": "ML-DSA-87 (pqcVerify)",
+    "use": "QoreChain on-chain post-quantum signature verification precompile",
+    "severity": "Info",
+    "fix": "No migration needed; confirm the caller also checks pqcKeyStatus with possessionProven.",
+    "quantumLevel": 5,
+    "source": {
+      "repo": "https://github.com/qorechain/qorechain-core.git",
+      "commit": "dbd55d11c125de066cd6958bd57c76023bd5bd93",
+      "file": "contracts/interfaces/IQorePQC.sol",
+      "lines": "16"
+    }
+  }
+]
