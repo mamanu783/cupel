@@ -1,0 +1,19 @@
+.env
+.env.*
+!.env.example
+
+node_modules/
+dist/
+build/
+coverage/
+artifacts/
+cache/
+typechain-types/
+.vercel/
+
+*.log
+.DS_Store
+Thumbs.db
+
+# The record of the testnet deployment is committed in full.
+!apps/contracts/ignition/deployments/*/artifacts/
